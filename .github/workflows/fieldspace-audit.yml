@@ -11,20 +11,38 @@ permissions:
 jobs:
   python-audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Source audit
-        run: python scripts/audit_fieldspace.py
+        run: |
+          mkdir -p audit-results
+          set -o pipefail
+          python scripts/audit_fieldspace.py | tee audit-results/source-audit.json
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Reproduce all 235 simulation/ablation runs
         run: |
-          rm -rf /tmp/fieldspace-results
-          python sim/fieldspace_sim.py --outdir /tmp/fieldspace-results
-          test "$(($(wc -l < /tmp/fieldspace-results/ablation_results.csv)-1))" -eq 235
+          python sim/fieldspace_sim.py --outdir audit-results
+          python scripts/check_simulation_results.py audit-results
+      - name: Preserve audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fieldspace-structural-evidence
+          path: audit-results/
+          if-no-files-found: error
+      - name: Record structural verification
+        run: |
+          {
+            echo "## Structural audit passed"
+            echo "Commit: $GITHUB_SHA"
+            echo "Verified: complete source, exact overlap bins, negative controls, 235 synthetic cases."
+            echo "Synthetic harness checks are not physical validation."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   verify:
     runs-on: ubuntu-latest
