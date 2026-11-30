@@ -1,4 +1,4 @@
-
+> **Scientific correction (2026-11-30; EP-001/002):** [FieldSpace source/action corrigendum](CORRIGENDUM_2026-11-30.md). The original scalar signs and gauge currents do not establish variational equivalence. Projected gluing is conditional, not proof of full physical closure. [Network register](https://github.com/enuminous/EFMW/blob/main/review/ERROR_PROPAGATION_CORRIGENDUM_2026-11-30.md).
 
 > [!IMPORTANT]
 > **2026-10-06 documentation/status update:** the complete 165-triplet source remains intact. A proposed master action is now included in this repository, and the corrected component-indexed projected-gluing theorem has been kernel-checked in `enuminous/EFMW_Post156_Zoo_Audit`. That result closes the mathematical projection-specification gap under an explicit interaction bound; it does **not** establish physical current/stress closure, conservation, units, or empirical validity. See [fieldspace_master_action.md](./fieldspace_master_action.md) and the [Post-156 projected gluing repair](https://github.com/enuminous/EFMW_Post156_Zoo_Audit/blob/main/docs/PROJECTED_GLUING_REPAIR.md).
@@ -49,7 +49,7 @@
 <!-- ENUMINOUS-UNIFIED-NAV:END -->
 
 
-EFMW FieldSpace is a repository for the complete 165-triplet field-interaction formulation supplied as the current EFMW field-space master set.
+EFMW FieldSpace preserves the complete historical 165-triplet source catalogue. It is not the accepted variationally consistent master set; see the corrigendum and the separate C1 candidate.
 
 The present formulation treats EFMW as an 11-sector field space and enumerates every possible three-sector projection. The primary source file is preserved as supplied; this repository's commentary describes its structure, scope, and formalization requirements without silently rewriting the equations.
 
@@ -67,7 +67,7 @@ The site is GitHub Pages-ready from the repository root. Once Pages is enabled f
 
 - EFMW_165_field_equations.txt — complete master set of field equations for all 165 triplets.
 - COMMENTARY.md — structural interpretation, formal status, consistency obligations, and proposed next steps.
-- fieldspace_master_action.md — proposed generating action and explicit projection rule; a proposal, not a validated derivation of nature.
+- fieldspace_master_action.md — historical generating-action proposal; its literal source-equivalence claim is superseded by the [corrigendum](CORRIGENDUM_2026-11-30.md).
 - THEOREM_REGISTER.md — structural/algebraic results plus the current projected-gluing status boundary.
 - README.md — overview and navigation.
 
